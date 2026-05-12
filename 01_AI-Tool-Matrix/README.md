@@ -1,5 +1,16 @@
 # AI Tool Matrix — Editing Guide
 
+
+---
+
+## 🌐 Viewing the Matrix
+
+Just open `index.html` in any modern browser (Chrome, Firefox, Safari, Edge).
+No server needed — it runs entirely as a local file.
+
+---
+
+
 ## 📁 Folder Structure
 
 ```
@@ -127,13 +138,6 @@ Then add a pattern to `JARGON_PATTERNS` at the bottom of the same file:
 ```js
 [/\bYour Term\b/gi, "your-term-key"],
 ```
-
----
-
-## 🌐 Viewing the Matrix
-
-Just open `index.html` in any modern browser (Chrome, Firefox, Safari, Edge).
-No server needed — it runs entirely as a local file.
 
 ---
 

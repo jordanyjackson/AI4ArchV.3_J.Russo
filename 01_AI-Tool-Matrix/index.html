@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Tools for Sustainable Architecture — Matrix</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+
+<!-- TOOLTIP (shared) -->
+<div id="tooltip">
+  <div class="tt-inner">
+    <div class="tt-header">
+      <div class="tt-icon" id="tt-icon"></div>
+      <div><div class="tt-term" id="tt-term"></div><div class="tt-cat" id="tt-cat"></div></div>
+    </div>
+    <div class="tt-def" id="tt-def"></div>
+    <div class="tt-src" id="tt-src"></div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="eyebrow">
+    Jordan Jackson's Assignment #1 · AI Tool Matrix |
+    <a href="https://elvtr.com/course/ai-for-architects" target="_blank" rel="noopener" class="eyebrow-link">AI for Architecture Course</a>
+    &nbsp;·&nbsp; Created May 10, 2026
+    &nbsp;·&nbsp;
+    <span class="ai-disclosure" tabindex="0">
+      Claude | AIA PAI Nc Hin R/Nr Claude v1.0
+      <span class="ai-disclosure-tooltip">
+        <strong>AI Disclosure</strong><br><br>
+        This work was primarily AI-generated. AI was used to make new content, such as text, images, analysis, and ideas. AI was prompted for its contributions, or AI assistance was enabled. Only the <em>Tool Selection</em>, <em>AI Assistant?</em>, and <em>Example Use Case</em> columns were reviewed. The <em>Reflection paragraphs</em> were also edited with AI assistance.<br><br>
+        <em>The following model or application was used: Claude.</em>
+      </span>
+    </span>
+  </div>
+  <h1>AI Tools for <em>Sustainable</em> Architecture</h1>
+  <div class="header-meta">
+    <span>🛠️ <strong>13 Tools</strong></span>
+    <span>📐 Project Phases based on <strong>AIA 7 Phases (USA)</strong></span>
+    <span>🌿 Focus: <strong>Sustainability · Building Performance · Computational Design</strong></span>
+  </div>
+</header>
+
+<!-- LEGEND -->
+<div class="legend-bar">
+  <span class="legend-label">AI Behavior</span>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--green)"></div><abbr class="gloss" data-key="predictive-ai">Predictive AI</abbr></div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--blue)"></div><abbr class="gloss" data-key="generative-ai">Generative AI</abbr></div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--amber)"></div><abbr class="gloss" data-key="reasoning-ai">Reasoning AI</abbr></div>
+  <div class="legend-item"><div class="legend-dot" style="background:#999"></div>Multi-behavior</div>
+  <span class="legend-hint">💡 Hover underlined terms for definitions</span>
+</div>
+
+<!-- CONTROLS -->
+<div class="controls-bar">
+
+  <div class="dd-wrap">
+    <button class="dd-btn" id="dd-phase-btn" onclick="toggleDD('phase')">
+      <span id="dd-phase-label">📐 Arch. Phase</span><span class="dd-arrow">▾</span>
+    </button>
+    <div class="dd-menu" id="dd-phase-menu">
+      <div class="dd-option selected" onclick="selectFilter('phase','all',this)">All Phases</div>
+      <div class="dd-option" onclick="selectFilter('phase','pre-design',this)">🏁 Pre-Design / SD</div>
+      <div class="dd-option" onclick="selectFilter('phase','dd',this)">📐 Design Development</div>
+      <div class="dd-option" onclick="selectFilter('phase','cd',this)">📋 CD / CA</div>
+      <div class="dd-option" onclick="selectFilter('phase','post',this)">🔄 Post-Construction</div>
+    </div>
+  </div>
+
+  <div class="dd-wrap">
+    <button class="dd-btn" id="dd-aitype-btn" onclick="toggleDD('aitype')">
+      <span id="dd-aitype-label">🧠 AI Type</span><span class="dd-arrow">▾</span>
+    </button>
+    <div class="dd-menu" id="dd-aitype-menu">
+      <div class="dd-option selected" onclick="selectFilter('aitype','all',this)">All Types</div>
+      <div class="dd-option" onclick="selectFilter('aitype','ml',this)">🧠 Machine Learning</div>
+      <div class="dd-option" onclick="selectFilter('aitype','generative',this)">✨ Generative AI</div>
+    </div>
+  </div>
+
+  <div class="dd-wrap">
+    <button class="dd-btn" id="dd-cost-btn" onclick="toggleDD('cost')">
+      <span id="dd-cost-label">💰 Cost</span><span class="dd-arrow">▾</span>
+    </button>
+    <div class="dd-menu" id="dd-cost-menu">
+      <div class="dd-option selected" onclick="selectFilter('cost','all',this)">All Costs</div>
+      <div class="dd-option" onclick="selectFilter('cost','free',this)">🟢 Free</div>
+      <div class="dd-option" onclick="selectFilter('cost','freemium',this)">🟡 Freemium</div>
+      <div class="dd-option" onclick="selectFilter('cost','paid',this)">🔴 Paid</div>
+    </div>
+  </div>
+
+  <div class="dd-wrap">
+    <button class="dd-btn" id="dd-level-btn" onclick="toggleDD('level')">
+      <span id="dd-level-label">🎓 Expertise</span><span class="dd-arrow">▾</span>
+    </button>
+    <div class="dd-menu" id="dd-level-menu">
+      <div class="dd-option selected" onclick="selectFilter('level','all',this)">All Levels</div>
+      <div class="dd-option" onclick="selectFilter('level','beginner',this)">🌱 Beginner</div>
+      <div class="dd-option" onclick="selectFilter('level','intermediate',this)">⚙️ Intermediate</div>
+      <div class="dd-option" onclick="selectFilter('level','advanced',this)">🚀 Advanced</div>
+    </div>
+  </div>
+
+  <button class="reset-btn" onclick="resetFilters()">↺ Reset</button>
+
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="search-input" placeholder="Search tools…">
+  </div>
+
+</div>
+
+<!-- RESULTS BAR -->
+<div class="results-bar">
+  Showing <strong id="result-count">13</strong> of 13 tools &nbsp;·&nbsp;
+  <div class="active-tags" id="active-tags"></div>
+</div>
+
+<!-- MATRIX TABLE -->
+<main>
+  <div class="matrix-wrap">
+    <table class="matrix-table">
+      <colgroup>
+        <col class="c-tool"><col class="c-ai"><col class="c-phase">
+        <col class="c-lv"><col class="c-cost">
+        <col class="c-int"><col class="c-benefit"><col class="c-assist"><col class="c-priv"><col class="c-uc">
+      </colgroup>
+      <thead>
+        <tr>
+          <th onclick="sortTable(0)">🛠️ Tool</th>
+          <th onclick="sortTable(1)">🧠 AI Technology &amp; Behavior</th>
+          <th onclick="sortTable(2)">📐 Project Phase</th>
+          <th onclick="sortTable(3)">🎓 Expertise Level</th>
+          <th onclick="sortTable(4)">💰 Cost</th>
+          <th onclick="sortTable(5)">🔌 Integration</th>
+          <th onclick="sortTable(6)">⭐ Primary Benefits</th>
+          <th onclick="sortTable(7)">💬 AI Assistant?</th>
+          <th onclick="sortTable(8)">🔐 Data Privacy (USA)</th>
+          <th>📌 Example Use Case</th>
+        </tr>
+      </thead>
+      <tbody id="matrix-body">
+        <!-- populated by app.js -->
+      </tbody>
+    </table>
+    <div class="empty-state" id="empty-state">
+      <div class="big">🔍</div>
+      <p>No tools match your current filters.<br>Try adjusting or resetting above.</p>
+    </div>
+  </div>
+</main>
+
+<!-- GLOSSARY PANEL -->
+<div class="glossary-panel">
+  <div class="glossary-header" onclick="toggleGlossary()">
+    <span style="font-size:18px">📖</span>
+    <span class="glossary-title">Glossary of Terms</span>
+    <span class="glossary-count" id="gloss-count"></span>
+    <span style="font-family:var(--font-mono);font-size:10px;color:var(--muted)">Hover any underlined term for a quick definition</span>
+    <span class="glossary-toggle" id="gloss-toggle">▾</span>
+  </div>
+  <div class="glossary-grid" id="glossary-grid">
+    <!-- populated by app.js -->
+  </div>
+</div>
+
+<!-- REFLECTION SECTION -->
+<section class="reflection-section">
+  <div class="reflection-inner">
+    <div class="reflection-label">✍️ Reflection</div>
+    <h2 class="reflection-title">Personal Assessment of Compared Tools</h2>
+    <div class="reflection-body">
+      <p>As a sustainability and building performance consultant working with architects, my interests center on how simulation tools can accelerate design iteration and client decision-making by exploring multiple interdependent parameters simultaneously. This is a contrast to traditional workflows that analyze one variable at a time and consume significant time and computational resources. Some parameter relationships are relatively straightforward, like balancing solar radiation, daylighting, and view access, or understanding how material selection drives structural decisions. What excites me more, however, is how multi-criteria optimization tools can help navigate competing design tensions, such as cases where cost, constructability, thermal comfort, accessibility, and embodied carbon require nuanced trade-off assessment. I don't think we should outsource these decisions to AI entirely, but I believe AI tools can model and simulate performance across multiple criteria in ways that help clients better visualize possibilities and make informed decisions themselves.</p>
+      <p>Of the tools I reviewed, those currently capable of multi-criteria optimization appear to be Cove.tool, Autodesk Generative Design, Wallacei, and Opossum. I'm curious about their accuracy and precision, since these platforms likely leverage machine learning and pattern recognition to approximate results rather than execute the physics-based calculations. This matters because accuracy requirements shift across design phases: early conceptual work may tolerate approximation, while later phases may demand precision. Given my experience with Rhino, I would ideally start by experimenting with Cove.tool if the cost barrier weren't so prohibitive, and if its built-in parameters and accuracy met my needs, that might be sufficient. For greater customization or budget-conscious workflows, Wallacei and Opossum are appealing as free, Grasshopper-based alternatives, though they seem to require substantial upfront investment in model setup and configuration. Ultimately, this trade-off reflects a deeper tension in my practice: whether the time invested in learning these tools, understanding how they work, and evaluating their accuracy is justified by the quality of their output, the time they save, and the cost of access.</p>
+    </div>
+  </div>
+</section>
+
+<!-- IMAGE LIGHTBOX -->
+<div id="lightbox" class="lightbox" onclick="closeLightbox()">
+  <div class="lightbox-inner">
+    <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+    <img id="lightbox-img" src="" alt="">
+    <div id="lightbox-caption" class="lightbox-caption"></div>
+  </div>
+</div>
+
+<!-- DATA + APP SCRIPTS -->
+<script src="data/glossary.js"></script>
+<script src="data/tools.js"></script>
+<script src="scripts/app.js"></script>
+
+</body>
+</html>

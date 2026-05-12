@@ -5,7 +5,7 @@
 
 ## 🌐 Viewing the Matrix
 
-Just open `index.html` in any modern browser (Chrome, Firefox, Safari, Edge).
+Download folder, then just open `index.html` in any modern browser (Chrome, Firefox, Safari, Edge).
 No server needed — it runs entirely as a local file.
 
 ---
